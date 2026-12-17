@@ -79,9 +79,11 @@ def test_generated_tsv_supports_full_text_search(conn):
     doc_id = add_document(conn, "t1", "abc")
     add_chunk(conn, doc_id, "doc1_p1_c01", "Revenue grew in 2024")
     add_chunk(conn, doc_id, "doc1_p1_c02", "Costs fell sharply")
-    rows = conn.execute(
-        "SELECT chunk_id FROM chunks WHERE tsv @@ plainto_tsquery('english', 'revenue')"
-    ).fetchall()
+    query = """
+    SELECT chunk_id FROM chunks
+    WHERE tsv @@ plainto_tsquery('english', 'revenue')
+    """
+    rows = conn.execute(query).fetchall()
     assert rows == [("doc1_p1_c01",)]
 
 
@@ -89,10 +91,11 @@ def test_cosine_search_returns_nearest_chunk(conn):
     doc_id = add_document(conn, "t1", "abc")
     add_chunk(conn, doc_id, "near", "near text", first=1.0)
     add_chunk(conn, doc_id, "far", "far text", first=-1.0)
-    row = conn.execute(
-        "SELECT chunk_id FROM chunks ORDER BY embedding <=> %s::vector LIMIT 1",
-        (vector_text(0.9),),
-    ).fetchone()
+    query = """
+    SELECT chunk_id FROM chunks
+    ORDER BY embedding <=> %s::vector LIMIT 1
+    """
+    row = conn.execute(query, (vector_text(0.9),)).fetchone()
     assert row[0] == "near"
 
 
