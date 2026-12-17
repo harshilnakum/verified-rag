@@ -5,7 +5,9 @@ description = "Hybrid retrieval QA with a fine-tuned verifier that checks each a
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "psycopg[binary]>=3.2",
+]
 
 [dependency-groups]
 dev = [
