@@ -9,6 +9,7 @@ class Block:
     kind: str
     level: int
     text: str
+    page: int = 0
 
 
 def parse_document(text, fmt):
@@ -126,6 +127,8 @@ def detect_format(path):
         return "markdown"
     if suffix in HTML_SUFFIXES:
         return "html"
+    if suffix == ".pdf":
+        return "pdf"
     raise ValueError("cannot tell format of: " + str(path))
 
 
