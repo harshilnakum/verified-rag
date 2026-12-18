@@ -24,4 +24,8 @@
 - Chunks now carry a page number and an is_table flag. Text chunks split at a page change.
 - Tests build real PDFs with reportlab: headings, two heading sizes, wrapped lines, tables, page order and a blank file.
 - Known gaps: no header or footer removal, no hyphen joining, tables without lines are text.
-- Next: local embeddings with bge-small, then the ingest endpoint.
+- Added local embeddings with fastembed and bge-small. Vectors are normalized and queries get the bge prefix.
+- Added the store: one transaction per document, chunk ids from a hash, duplicate files found by tenant and checksum.
+- Started a local Postgres with pgvector in the workspace, so the 8 schema tests and the new store tests ran for real. 95 tests pass.
+- The real model could not be downloaded here. Its test runs in CI and caches the model.
+- Next: the ingest endpoint that ties parse, chunk, embed and store together.
