@@ -16,3 +16,12 @@
 - Long paragraphs split at lines, then sentences, then word windows.
 - A test checks that no word is lost or reordered at five different caps.
 - Next: PDF parsing, tables as whole chunks, embeddings and the ingest endpoint.
+
+## Day 3, Dec 19
+
+- Added PDF parsing with pdfplumber. Fonts decide headings, line gaps decide paragraphs, ruled tables are read as rows.
+- Tables are written as Markdown pipe tables and kept as one chunk, even above the word cap.
+- Chunks now carry a page number and an is_table flag. Text chunks split at a page change.
+- Tests build real PDFs with reportlab: headings, two heading sizes, wrapped lines, tables, page order and a blank file.
+- Known gaps: no header or footer removal, no hyphen joining, tables without lines are text.
+- Next: local embeddings with bge-small, then the ingest endpoint.

@@ -209,3 +209,67 @@ def test_chunk_file_rejects_unknown_suffix(tmp_path):
     path.write_text("a,b", encoding="utf-8")
     with pytest.raises(ValueError):
         chunk_file(path)
+
+
+def test_table_block_is_its_own_chunk():
+    table = "| A | B |\n| --- | --- |\n| 1 | 2 |"
+    blocks = [
+        Block("text", 0, "Before.", 1),
+        Block("table", 0, table, 1),
+        Block("text", 0, "After.", 1),
+    ]
+    chunks = chunk_blocks(blocks, "s")
+    assert len(chunks) == 3
+    assert chunks[1].is_table is True
+    assert chunks[1].text == table
+    assert chunks[0].is_table is False
+    assert chunks[2].is_table is False
+
+
+def test_table_bigger_than_limit_is_never_split():
+    rows = ["| a | b |", "| --- | --- |"]
+    for _ in range(50):
+        rows.append("| x | y |")
+    table = "\n".join(rows)
+    chunks = chunk_blocks([Block("table", 0, table, 2)], "s", 10)
+    assert len(chunks) == 1
+    assert chunks[0].text == table
+    assert chunks[0].word_count > 10
+    assert chunks[0].page_number == 2
+
+
+def test_table_uses_current_heading_path():
+    blocks = [
+        Block("heading", 1, "Results", 1),
+        Block("table", 0, "| A |\n| --- |\n| 1 |", 1),
+    ]
+    chunks = chunk_blocks(blocks, "s")
+    assert chunks[0].heading_path == ("Results",)
+    assert chunks[0].with_path().startswith("Results\n\n| A |")
+
+
+def test_text_chunks_split_when_page_changes():
+    blocks = [
+        Block("text", 0, "Page one text.", 1),
+        Block("text", 0, "Page two text.", 2),
+    ]
+    chunks = chunk_blocks(blocks, "s")
+    assert len(chunks) == 2
+    assert chunks[0].page_number == 1
+    assert chunks[1].page_number == 2
+
+
+def test_same_page_text_stays_together():
+    blocks = [
+        Block("text", 0, "First.", 3),
+        Block("text", 0, "Second.", 3),
+    ]
+    chunks = chunk_blocks(blocks, "s")
+    assert len(chunks) == 1
+    assert chunks[0].page_number == 3
+
+
+def test_markdown_chunks_have_no_page_and_no_table():
+    chunks = chunk_document("# T\n\nBody text.", "markdown", "s")
+    assert chunks[0].page_number == 0
+    assert chunks[0].is_table is False
