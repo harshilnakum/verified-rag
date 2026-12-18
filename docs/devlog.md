@@ -29,3 +29,7 @@
 - Started a local Postgres with pgvector in the workspace, so the 8 schema tests and the new store tests ran for real. 95 tests pass.
 - The real model could not be downloaded here. Its test runs in CI and caches the model.
 - Next: the ingest endpoint that ties parse, chunk, embed and store together.
+- Added the ingest pipeline: detect the type, skip duplicates, parse, chunk, embed with the heading path, store.
+- Added the FastAPI app with POST /ingest and GET /health. The tenant comes from the X-Tenant-ID header.
+- Tests cover Markdown, HTML and PDF uploads, duplicates, other tenants, empty files, bad UTF-8, broken PDFs, size limit and bad headers. 117 pass with the database, one model test is skipped locally.
+- Next: dense search over the stored vectors, then BM25 and rank fusion.

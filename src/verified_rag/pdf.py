@@ -1,3 +1,4 @@
+import io
 from collections import Counter
 from dataclasses import dataclass
 
@@ -16,9 +17,13 @@ class Item:
     text: str
 
 
-def parse_pdf(path):
+def parse_pdf(source):
+    if isinstance(source, bytes):
+        source = io.BytesIO(source)
+    else:
+        source = str(source)
     pages = []
-    with pdfplumber.open(str(path)) as pdf:
+    with pdfplumber.open(source) as pdf:
         number = 0
         for page in pdf.pages:
             number += 1
