@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from verified_rag.parse import detect_format, parse_document
+from verified_rag.pdf import parse_pdf
 
 DEFAULT_MAX_WORDS = 300
 
@@ -14,6 +15,8 @@ class Chunk:
     heading_path: tuple
     text: str
     word_count: int
+    page_number: int = 0
+    is_table: bool = False
 
     def with_path(self):
         if len(self.heading_path) == 0:
@@ -24,6 +27,9 @@ class Chunk:
 
 def chunk_file(path, max_words=DEFAULT_MAX_WORDS):
     fmt = detect_format(path)
+    if fmt == "pdf":
+        blocks = parse_pdf(path)
+        return chunk_blocks(blocks, str(path), max_words)
     text = Path(path).read_text(encoding="utf-8")
     return chunk_document(text, fmt, str(path), max_words)
 
@@ -39,20 +45,31 @@ def chunk_blocks(blocks, source, max_words=DEFAULT_MAX_WORDS):
     chunks = []
     path = []
     paragraphs = []
+    page = 0
     for block in blocks:
-        if block.kind != "heading":
-            paragraphs.append(block.text)
-            continue
         titles = path_titles(path)
-        add_section(chunks, source, titles, paragraphs, max_words)
-        paragraphs = []
-        update_path(path, block)
+        if block.kind == "heading":
+            add_section(chunks, source, titles, paragraphs, max_words, page)
+            paragraphs = []
+            update_path(path, block)
+            continue
+        if block.kind == "table":
+            add_section(chunks, source, titles, paragraphs, max_words, page)
+            paragraphs = []
+            add_table(chunks, source, titles, block)
+            continue
+        if len(paragraphs) > 0 and block.page != page:
+            add_section(chunks, source, titles, paragraphs, max_words, page)
+            paragraphs = []
+        if len(paragraphs) == 0:
+            page = block.page
+        paragraphs.append(block.text)
     titles = path_titles(path)
-    add_section(chunks, source, titles, paragraphs, max_words)
+    add_section(chunks, source, titles, paragraphs, max_words, page)
     return chunks
 
 
-def add_section(chunks, source, titles, paragraphs, max_words):
+def add_section(chunks, source, titles, paragraphs, max_words, page):
     pieces = pack_paragraphs(paragraphs, max_words)
     for text in pieces:
         chunk = Chunk(
@@ -61,8 +78,22 @@ def add_section(chunks, source, titles, paragraphs, max_words):
             heading_path=tuple(titles),
             text=text,
             word_count=count_words(text),
+            page_number=page,
         )
         chunks.append(chunk)
+
+
+def add_table(chunks, source, titles, block):
+    chunk = Chunk(
+        source=source,
+        position=len(chunks),
+        heading_path=tuple(titles),
+        text=block.text,
+        word_count=count_words(block.text),
+        page_number=block.page,
+        is_table=True,
+    )
+    chunks.append(chunk)
 
 
 def pack_paragraphs(paragraphs, max_words):
