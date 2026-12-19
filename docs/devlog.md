@@ -33,3 +33,12 @@
 - Added the FastAPI app with POST /ingest and GET /health. The tenant comes from the X-Tenant-ID header.
 - Tests cover Markdown, HTML and PDF uploads, duplicates, other tenants, empty files, bad UTF-8, broken PDFs, size limit and bad headers. 117 pass with the database, one model test is skipped locally.
 - Next: dense search over the stored vectors, then BM25 and rank fusion.
+
+## Day 4, Dec 20
+
+- Added dense search over pgvector, filtered by tenant, ordered by cosine distance.
+- Added keyword search on the tsvector column. Questions become OR queries, so one matching word is enough, and `ts_rank_cd` orders the results.
+- Added weighted Reciprocal Rank Fusion with k 60, weights 0.6 dense and 0.4 keyword, stable tie-break by chunk id.
+- 27 new tests cover the fusion maths, word forms, stop words, odd symbols in queries, limits, tables, page numbers and tenant isolation. 144 pass with the database.
+- Checked the tests by breaking the code twice: using AND instead of OR fails 3 tests, removing the tenant filter fails 2.
+- Next: the cross-encoder reranker, the 0.20 refusal threshold, the eval harness and a dense-only baseline.
