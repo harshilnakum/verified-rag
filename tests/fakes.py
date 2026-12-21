@@ -90,4 +90,6 @@ class ScriptedLlm:
         reply = self.replies.pop(0)
         if isinstance(reply, Exception):
             raise reply
+        if callable(reply):
+            reply = reply(messages)
         return LlmResult(reply, "scripted")
