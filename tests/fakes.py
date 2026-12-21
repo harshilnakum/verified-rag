@@ -1,6 +1,7 @@
 import hashlib
 
 from verified_rag.embed import DIMENSIONS, normalize
+from verified_rag.llm import LlmError, LlmResult, parse_json
 
 
 class FakeModel:
@@ -67,3 +68,28 @@ def hashed_vector(text):
         slot = int.from_bytes(digest[:4], "big") % DIMENSIONS
         values[slot] += 1.0
     return normalize(values)
+
+
+class ScriptedLlm:
+    def __init__(self, replies):
+        self.replies = list(replies)
+        self.calls = []
+
+    def complete_json(self, messages, model_class, retries=1, max_tokens=1024):
+        self.calls.append(messages)
+        reply = self.replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        try:
+            return parse_json(reply, model_class)
+        except ValueError as error:
+            raise LlmError("no valid JSON after retry: " + str(error)) from error
+
+    def complete(self, messages, temperature=0.0, max_tokens=1024):
+        self.calls.append(messages)
+        reply = self.replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        if callable(reply):
+            reply = reply(messages)
+        return LlmResult(reply, "scripted")
