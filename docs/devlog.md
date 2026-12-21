@@ -42,3 +42,15 @@
 - 27 new tests cover the fusion maths, word forms, stop words, odd symbols in queries, limits, tables, page numbers and tenant isolation. 144 pass with the database.
 - Checked the tests by breaking the code twice: using AND instead of OR fails 3 tests, removing the tenant filter fails 2.
 - Next: the cross-encoder reranker, the 0.20 refusal threshold, the eval harness and a dense-only baseline.
+
+## Day 5, Dec 20
+
+- Added the reranker. It uses bge-reranker-v2-m3 in int8 through fastembed and turns logits into 0 to 1 scores with a sigmoid.
+- Added `retrieve`: hybrid search for 50 per list, the top 20 fused, rerank, keep the best 6 with a score of at least 0.20, and refuse when none qualifies.
+- Added the eval harness in `evals/`: a question loader with strict checks, a corpus loader, a check that every evidence phrase exists in the corpus, recall@5 by kind, refusal accuracy, and a Markdown report.
+- Added a small corpus of 7 invented documents and 18 questions (8 single-hop, 5 multi-hop, 5 unanswerable) to test the harness.
+- Added a dense-only config as the baseline, next to hybrid and hybrid plus rerank.
+- Tests use fake models, so they run without a download. Three tests with the real reranker run in CI and check the 0.20 threshold on one relevant and one unrelated passage.
+- CI now runs the harness with the real models and writes the table to the job summary.
+- 197 tests pass locally, with 4 skipped that need the real models.
+- Next: question decomposition, the cited draft and claim extraction.

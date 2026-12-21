@@ -21,6 +21,7 @@ class Hit:
     score: float = 0.0
     dense_rank: int = 0
     keyword_rank: int = 0
+    rerank_score: float = 0.0
 
 
 def search(

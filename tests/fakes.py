@@ -1,4 +1,6 @@
-from verified_rag.embed import DIMENSIONS
+import hashlib
+
+from verified_rag.embed import DIMENSIONS, normalize
 
 
 class FakeModel:
@@ -16,3 +18,52 @@ def fake_vector(seed):
     for i in range(DIMENSIONS):
         values.append(float(seed + i + 1))
     return values
+
+
+class FakeCrossEncoder:
+    def __init__(self, logits):
+        self.logits = logits
+        self.calls = []
+
+    def rerank(self, query, documents, batch_size=64):
+        self.calls.append((query, list(documents), batch_size))
+        return iter(self.logits[: len(documents)])
+
+
+class FixedReranker:
+    def __init__(self, scores):
+        self.scores = scores
+
+    def score(self, query, texts):
+        return self.scores[: len(texts)]
+
+
+class OverlapReranker:
+    def score(self, query, texts):
+        words = set(query.lower().split())
+        scores = []
+        for text in texts:
+            found = set(text.lower().split())
+            shared = len(words & found)
+            scores.append(shared / max(len(words), 1))
+        return scores
+
+
+class HashEmbedder:
+    def embed_documents(self, texts):
+        vectors = []
+        for text in texts:
+            vectors.append(hashed_vector(text))
+        return vectors
+
+    def embed_query(self, text):
+        return hashed_vector(text)
+
+
+def hashed_vector(text):
+    values = [0.0] * DIMENSIONS
+    for word in text.lower().split():
+        digest = hashlib.md5(word.strip(".,?$").encode("utf-8")).digest()
+        slot = int.from_bytes(digest[:4], "big") % DIMENSIONS
+        values[slot] += 1.0
+    return normalize(values)

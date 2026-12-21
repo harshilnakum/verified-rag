@@ -1,0 +1,18 @@
+{"id": "s01", "question": "How long do I have to ask for my money back after buying an annual plan?", "kind": "single_hop", "evidence": ["within 30 days of purchase"]}
+{"id": "s02", "question": "What monthly uptime does Orbit promise for file storage?", "kind": "single_hop", "evidence": ["monthly uptime of 99.95%"]}
+{"id": "s03", "question": "How many days does a deleted file stay in the trash?", "kind": "single_hop", "evidence": ["stays in the trash for 30 days"]}
+{"id": "s04", "question": "Which encryption standard protects files at rest?", "kind": "single_hop", "evidence": ["encrypted with AES-256 at rest"]}
+{"id": "s05", "question": "How many requests per minute can a Pro account send to the API?", "kind": "single_hop", "evidence": ["The Pro plan allows 600 requests per minute"]}
+{"id": "s06", "question": "What does the Pro plan cost per user when paid every month?", "kind": "single_hop", "evidence": ["$15 per user per month when billed monthly"]}
+{"id": "s07", "question": "How quickly does support answer a severity 1 incident for Business customers?", "kind": "single_hop", "evidence": ["response within 1 hour for a severity 1 incident"]}
+{"id": "s08", "question": "How often does Orbit retry a failed webhook?", "kind": "single_hop", "evidence": ["retried 5 times with exponential backoff"]}
+{"id": "m01", "question": "How much storage does a Pro user get, and what is the largest single upload on Pro?", "kind": "multi_hop", "evidence": ["Each Pro user gets 2 TB of storage", "a single upload can be up to 5 GB"]}
+{"id": "m02", "question": "Which plan offers a one hour response to critical incidents, and what does it cost per user each month?", "kind": "multi_hop", "evidence": ["response within 1 hour for a severity 1 incident", "The Business plan costs $30 per user per month"]}
+{"id": "m03", "question": "How long are backups kept, and how often are encryption keys rotated?", "kind": "multi_hop", "evidence": ["keeps system backups for 35 days", "Encryption keys are rotated every 90 days"]}
+{"id": "m04", "question": "What is the API request limit on the cheapest plan that supports SAML single sign-on?", "kind": "multi_hop", "evidence": ["SAML 2.0 is available on the Business and Enterprise plans", "The Business plan allows 3,000 requests per minute"]}
+{"id": "m05", "question": "After an account is closed, how long until data is erased, and are domain fees refundable?", "kind": "multi_hop", "evidence": ["erased within 60 days", "Domain registration fees are never refundable"]}
+{"id": "u01", "question": "What is the refund window for hardware purchases?", "kind": "unanswerable", "evidence": []}
+{"id": "u02", "question": "Does Orbit sign a HIPAA business associate agreement?", "kind": "unanswerable", "evidence": []}
+{"id": "u03", "question": "What is the largest single upload on the Free plan?", "kind": "unanswerable", "evidence": []}
+{"id": "u04", "question": "In which countries are customer files physically stored?", "kind": "unanswerable", "evidence": []}
+{"id": "u05", "question": "How much does the Student plan cost per month?", "kind": "unanswerable", "evidence": []}
