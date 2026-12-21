@@ -54,3 +54,14 @@
 - CI now runs the harness with the real models and writes the table to the job summary.
 - 197 tests pass locally, with 4 skipped that need the real models.
 - Next: question decomposition, the cited draft and claim extraction.
+
+## Day 6, Dec 21 (verified-rag)
+
+- Added `LlmClient`. One OpenAI-format client with a fallback provider, a disk cache for temperature 0, and JSON replies validated with Pydantic and retried once. `httpx` is now a runtime dependency.
+- Added question decomposition into SIMPLE or MULTI_HOP with up to 4 sub-queries, falling back to the original question when the model fails.
+- Added evidence merging: each sub-query is searched and reranked, duplicates are removed, and up to 8 chunks are picked round-robin so every hop keeps some evidence.
+- Added the cited draft prompt. It shows chunks in id tags, asks for a `[chunk_id]` after each factual sentence, and treats chunk text as data.
+- Added claim extraction in code: sentence splitting, citation regex, and a reason for claims with no valid citation.
+- A flow test runs plan, search, draft and claims on real Postgres with a scripted model.
+- 278 tests pass locally. No real model was called, so nothing here is measured yet.
+- Next: the verifier call, re-retrieval, the `/query` endpoint and traces.
