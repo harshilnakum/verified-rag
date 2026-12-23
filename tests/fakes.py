@@ -1,4 +1,5 @@
 import hashlib
+import json
 
 from verified_rag.embed import DIMENSIONS, normalize
 from verified_rag.llm import LlmError, LlmResult, parse_json
@@ -93,3 +94,7 @@ class ScriptedLlm:
         if callable(reply):
             reply = reply(messages)
         return LlmResult(reply, "scripted")
+
+
+def verdict_json(label="SUPPORTED", reason="the passage says so"):
+    return json.dumps({"label": label, "reason": reason})
