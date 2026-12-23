@@ -37,3 +37,19 @@ CREATE INDEX IF NOT EXISTS chunks_tenant
 
 CREATE INDEX IF NOT EXISTS chunks_doc
     ON chunks (doc_id);
+
+CREATE TABLE IF NOT EXISTS query_traces (
+    trace_id BIGSERIAL PRIMARY KEY,
+    tenant_id TEXT NOT NULL,
+    question TEXT NOT NULL,
+    status TEXT NOT NULL,
+    answer TEXT NOT NULL DEFAULT '',
+    steps JSONB NOT NULL,
+    retries INTEGER NOT NULL DEFAULT 0,
+    llm_requests INTEGER NOT NULL DEFAULT 0,
+    duration_ms INTEGER NOT NULL DEFAULT 0,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS query_traces_tenant
+    ON query_traces (tenant_id, created_at DESC);

@@ -1,7 +1,9 @@
 import hashlib
+import json
 
 from verified_rag.embed import DIMENSIONS, normalize
 from verified_rag.llm import LlmError, LlmResult, parse_json
+from verified_rag.retrieve import STATUS_OK, STATUS_REFUSED, Retrieval
 
 
 class FakeModel:
@@ -93,3 +95,21 @@ class ScriptedLlm:
         if callable(reply):
             reply = reply(messages)
         return LlmResult(reply, "scripted")
+
+
+def verdict_json(label="SUPPORTED", reason="the passage says so"):
+    return json.dumps({"label": label, "reason": reason})
+
+
+class FakeSearch:
+    def __init__(self, table, default=None):
+        self.table = table
+        self.default = default
+        self.queries = []
+
+    def __call__(self, query):
+        self.queries.append(query)
+        hits = self.table.get(query, self.default)
+        if not hits:
+            return Retrieval(STATUS_REFUSED, [], 0.0, 0)
+        return Retrieval(STATUS_OK, list(hits), 0.9, len(hits))
