@@ -65,3 +65,13 @@
 - A flow test runs plan, search, draft and claims on real Postgres with a scripted model.
 - 278 tests pass locally. No real model was called, so nothing here is measured yet.
 - Next: the verifier call, re-retrieval, the `/query` endpoint and traces.
+
+## Day 7, Dec 23 (verified-rag)
+
+- Added the claim verifier. One call per claim with only its cited chunks, three labels, JSON checked with Pydantic. A failed call counts as not supported. Uncited claims are checked against all evidence. At most 12 claims per draft.
+- Added the answer pipeline: plan, evidence, draft, claims, verify. Failed claims trigger one retry that searches with each failed claim, adds up to 3 new chunks, writes a new draft and checks again. Claims that still fail are removed.
+- Added the trace recorder and a `query_traces` table. Every step of a query is stored, and `GET /traces/{id}` is limited to the tenant that made it.
+- Added `POST /query`. It returns the answer, the kept claims, citations, counts and a trace id. Removed sentences stay in the trace only.
+- A draft that cannot be written is a 502 with a saved trace. A missing model setting is a 503.
+- 324 tests pass locally. Mutation checks: removing the retry cap, the new chunk cap, the query cap, the tenant filter on traces, the error handling or the supported filter fails a test. Still no real model call, so nothing here is measured.
+- Next: the dataset builder and the leakage check.
