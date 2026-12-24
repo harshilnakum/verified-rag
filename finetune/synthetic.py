@@ -96,7 +96,10 @@ def from_sentence(sentence, passages, pool, every, rng):
         extra = add_detail(sentence, rng)
         made.append(("UNSUPPORTED", extra[0], extra[1]))
     else:
-        text = " ".join(passage.content for passage in passages)
+        contents = []
+        for passage in passages:
+            contents.append(passage.content)
+        text = " ".join(contents)
         other = unrelated(every, text, rng)
         if other is not None:
             made.append(("UNSUPPORTED", other[0], other[1]))

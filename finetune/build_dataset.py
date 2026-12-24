@@ -190,7 +190,9 @@ def write_all(placed, stats, out):
 
 
 def main(argv=None):
-    args = parse_args(sys.argv[1:] if argv is None else argv)
+    if argv is None:
+        argv = sys.argv[1:]
+    args = parse_args(argv)
     try:
         placed, stats = build(args)
     except (BuildError, ConvertError, ExampleError, OSError) as error:
