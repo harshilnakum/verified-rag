@@ -75,3 +75,11 @@
 - A draft that cannot be written is a 502 with a saved trace. A missing model setting is a 503.
 - 324 tests pass locally. Mutation checks: removing the retry cap, the new chunk cap, the query cap, the tenant filter on traces, the error handling or the supported filter fails a test. Still no real model call, so nothing here is measured.
 - Next: the dataset builder and the leakage check.
+
+## Day 8, Dec 24 (verified-rag)
+
+- Added OpenTelemetry spans: a root span `rag.query` and one child per step. Attributes hold counts only. The exporter turns on only when an endpoint is set. The stored trace gets the OTel trace id.
+- Added the verifier dataset code in `finetune/`: example format shared with the runtime prompt, rule-based perturbations (number, date, entity, negation, added detail, unrelated sentence), synthetic example builder, MinHash near-duplicate removal, leakage check against the eval corpus and questions, ANLI and HaluEval converters, and the `build_dataset` command with a group-aware split.
+- 435 tests pass locally with the database, 4 skipped. Mutation checks killed the leakage thresholds and kinds, the dedupe label scope and threshold, the split balance and cap, and the exit codes. Two mutants are equivalent (a different random seed per split, and the order a split is filled in).
+- No real dataset was built yet and no model was trained. The public sets cannot be downloaded in this environment.
+- Next: first synthetic pairs from real documents, dataset stats, and the training script.
