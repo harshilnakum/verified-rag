@@ -57,8 +57,32 @@ def answer_question(
     max_retries=MAX_RETRY_ROUNDS,
     max_chunks=DEFAULT_MAX_CHUNKS,
 ):
+    with recorder.span("rag.query") as span:
+        note_trace_id(recorder, span)
+        result = run_steps(
+            client, search_one, question, recorder, max_retries, max_chunks
+        )
+        span.set_attribute("status", result.status)
+        span.set_attribute("kept_claims", len(result.claims))
+        span.set_attribute("removed_claims", len(result.removed))
+        span.set_attribute("retries", result.retries)
+        span.set_attribute("llm_requests", result.llm_requests)
+        return result
+
+
+def note_trace_id(recorder, span):
+    context = span.get_span_context()
+    if context.trace_id != 0:
+        recorder.add("otel", trace_id=format(context.trace_id, "032x"))
+
+
+def run_steps(client, search_one, question, recorder, max_retries, max_chunks):
     requests_before = count_requests(client)
-    plan = decompose(client, question)
+    with recorder.span("rag.decompose") as span:
+        plan = decompose(client, question)
+        span.set_attribute("kind", plan.kind)
+        span.set_attribute("sub_queries", len(plan.sub_queries))
+        span.set_attribute("failed", plan.failed)
     recorder.add(
         "plan",
         kind=plan.kind,
@@ -66,7 +90,11 @@ def answer_question(
         failed=plan.failed,
         error=plan.error,
     )
-    evidence = gather_evidence(search_one, plan.sub_queries, max_chunks)
+    with recorder.span("rag.retrieve") as span:
+        evidence = gather_evidence(search_one, plan.sub_queries, max_chunks)
+        span.set_attribute("status", evidence.status)
+        span.set_attribute("chunks", len(evidence.hits))
+        span.set_attribute("unanswered", len(evidence.unanswered))
     recorder.add(
         "evidence",
         status=evidence.status,
@@ -103,7 +131,10 @@ def answer_question(
 
 def draft_and_verify(client, recorder, question, hits, unanswered, round_number):
     try:
-        draft = draft_answer(client, question, hits, unanswered)
+        with recorder.span("rag.draft") as span:
+            span.set_attribute("round", round_number)
+            draft = draft_answer(client, question, hits, unanswered)
+            span.set_attribute("fallback_used", draft.fallback_used)
     except LlmError as error:
         recorder.add("error", where="draft", message=str(error)[:300])
         raise PipelineError("the draft could not be written") from error
@@ -126,7 +157,11 @@ def draft_and_verify(client, recorder, question, hits, unanswered, round_number)
             }
         )
     recorder.add("claims", round=round_number, items=items)
-    checks = verify_claims(client, claims, hits)
+    with recorder.span("rag.verify") as span:
+        span.set_attribute("round", round_number)
+        checks = verify_claims(client, claims, hits)
+        span.set_attribute("claims", len(checks))
+        span.set_attribute("failed", len(failed_checks(checks)))
     results = []
     for check in checks:
         results.append(
@@ -149,16 +184,19 @@ def re_retrieve(search_one, recorder, checks, hits):
         if len(queries) < MAX_RETRY_QUERIES:
             queries.append(check.claim.text)
     fresh = []
-    for query in queries:
-        retrieval = search_one(query)
-        if retrieval.status != STATUS_OK:
-            continue
-        for hit in retrieval.hits:
-            if hit.chunk_id in known:
+    with recorder.span("rag.re_retrieve") as span:
+        for query in queries:
+            retrieval = search_one(query)
+            if retrieval.status != STATUS_OK:
                 continue
-            known.add(hit.chunk_id)
-            fresh.append(hit)
-    fresh = fresh[:NEW_CHUNK_SLOTS]
+            for hit in retrieval.hits:
+                if hit.chunk_id in known:
+                    continue
+                known.add(hit.chunk_id)
+                fresh.append(hit)
+        fresh = fresh[:NEW_CHUNK_SLOTS]
+        span.set_attribute("queries", len(queries))
+        span.set_attribute("added", len(fresh))
     recorder.add("re_retrieve", queries=queries, added_ids=ids_of(fresh))
     return fresh
 
