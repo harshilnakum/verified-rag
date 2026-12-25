@@ -2,7 +2,7 @@ import random
 from pathlib import Path
 
 from finetune.example import Example, Passage
-from finetune.perturb import add_detail, contradict, entity_pool, unrelated
+from finetune.perturb import add_detail, contradict, entity_contexts, unrelated
 from verified_rag.chunk import chunk_file
 from verified_rag.claims import split_sentences
 
@@ -49,7 +49,7 @@ def collect_pool(docs):
     for stem in docs:
         for chunk in docs[stem]:
             texts.append(chunk.text)
-    return entity_pool(texts, MIN_ENTITY_COUNT)
+    return entity_contexts(texts, MIN_ENTITY_COUNT)
 
 
 def collect_sentences(docs):

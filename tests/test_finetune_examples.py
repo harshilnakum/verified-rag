@@ -19,9 +19,11 @@ from finetune.perturb import (
     change_entity,
     change_number,
     contradict,
+    entity_contexts,
     entity_pool,
     flip_negation,
     other_number,
+    previous_word,
     unrelated,
     word_overlap,
 )
@@ -252,3 +254,42 @@ def test_entity_pool_counts_every_text():
     texts = ["We use Oslo.", "We use Oslo.", "We use Oslo."]
     assert entity_pool(texts, min_count=3) == ["Oslo"]
     assert entity_pool(texts, min_count=4) == []
+
+
+def test_previous_word_is_lower_case_and_empty_at_the_start():
+    assert previous_word("Orders ship to Oslo", 15) == "to"
+    assert previous_word("The Pod", 4) == "the"
+    assert previous_word("Pod", 0) == ""
+
+
+def test_entity_contexts_list_the_words_seen_before_each_name():
+    texts = ["We ship to Oslo and from Oslo.", "Go to Bern."]
+    contexts = entity_contexts(texts)
+    assert contexts["Oslo"] == {"to", "from"}
+    assert contexts["Bern"] == {"to"}
+
+
+def test_entity_contexts_keep_the_mention_limit():
+    texts = ["We ship to Oslo.", "We ship to Oslo and Bern."]
+    assert sorted(entity_contexts(texts, min_count=2)) == ["Oslo"]
+
+
+def test_entity_swap_with_contexts_only_uses_names_seen_in_that_position():
+    contexts = {"Oslo": {"to"}, "Bern": {"to"}, "Madrid": {"from"}}
+    for seed in range(20):
+        rng = random.Random(seed)
+        text, reason = change_entity("Orders ship to Oslo daily.", contexts, rng)
+        assert "Bern" in text
+        assert "Madrid" not in text
+
+
+def test_entity_swap_with_contexts_gives_nothing_when_no_name_fits():
+    contexts = {"Oslo": {"to"}, "Madrid": {"from"}}
+    rng = random.Random(1)
+    assert change_entity("Orders ship to Oslo daily.", contexts, rng) is None
+
+
+def test_a_context_dictionary_still_refuses_names_it_does_not_know():
+    contexts = {"Bern": {"to"}, "Madrid": {"to"}}
+    rng = random.Random(1)
+    assert change_entity("Orders ship to Oslo daily.", contexts, rng) is None
