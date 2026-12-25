@@ -83,3 +83,13 @@
 - 435 tests pass locally with the database, 4 skipped. Mutation checks killed the leakage thresholds and kinds, the dedupe label scope and threshold, the split balance and cap, and the exit codes. Two mutants are equivalent (a different random seed per split, and the order a split is filled in).
 - No real dataset was built yet and no model was trained. The public sets cannot be downloaded in this environment.
 - Next: first synthetic pairs from real documents, dataset stats, and the training script.
+
+## Day 9, Dec 25 (verified-rag)
+
+- Added `finetune/prepare_docs.py`. It cleans markdown pages to plain text and writes a sources manifest (origin, commit, licence, page list). 98 Kubernetes concept pages were used, 162,802 words. The cleaned text stays out of git.
+- Fixed three problems found by reading sample pairs: hard-wrapped lines split sentences, entity swaps used words at the start of a sentence, and claims could be fragments. Added a rule that a replacement name must appear after the same previous word in the pages.
+- Built the dataset from the real pages. Train 3999, val 498, test 498, balanced by label, 0 leaks against the evaluation corpus.
+- Added `finetune/stats.py` and committed `docs/dataset_stats.md` from its output. It shows 0 groups in two splits and 21 claims in two splits.
+- 514 tests pass locally with the database, 4 skipped. Mutation checks on the context rule and the stats module were all killed by tests.
+- Weak spots are in ADR 0014: some entity swaps are still odd, and added-detail claims use fixed phrases.
+- Next: the training script, then QLoRA on PACE.
