@@ -18,6 +18,7 @@ BULLET = re.compile(r"^(\s*)(?:[*+-]|\d+\.)\s+(.*)$")
 BLANKS = re.compile(r"\n{3,}")
 SENTENCE_END = (".", "!", "?", ":", ";")
 MIN_WORDS = 200
+ITEM_MARK = "\x00"
 LICENSE = "CC BY 4.0"
 
 
@@ -61,9 +62,42 @@ def fix_bullet(line):
     body = match.group(2).rstrip()
     if body == "":
         return ""
-    if not body.endswith(SENTENCE_END):
-        body = body + "."
-    return match.group(1) + body
+    return ITEM_MARK + body
+
+
+def join_wrapped(text):
+    lines = []
+    current = []
+    is_item = False
+    for line in text.split("\n"):
+        stripped = line.strip()
+        if stripped == "":
+            flush(lines, current, is_item)
+            current = []
+            is_item = False
+            lines.append("")
+        elif stripped.startswith("#"):
+            flush(lines, current, is_item)
+            current = []
+            is_item = False
+            lines.append(stripped)
+        elif stripped.startswith(ITEM_MARK):
+            flush(lines, current, is_item)
+            current = [stripped[len(ITEM_MARK) :]]
+            is_item = True
+        else:
+            current.append(stripped)
+    flush(lines, current, is_item)
+    return "\n".join(lines)
+
+
+def flush(lines, current, is_item):
+    if len(current) == 0:
+        return
+    text = " ".join(current)
+    if is_item and not text.endswith(SENTENCE_END):
+        text = text + "."
+    lines.append(text)
 
 
 def clean_markdown(text):
@@ -77,6 +111,7 @@ def clean_markdown(text):
     body = REFERENCE.sub(r"\1", body)
     body = HTML_TAG.sub("", body)
     body = BOLD.sub(r"\2", body)
+    body = join_wrapped(body)
     body = BLANKS.sub("\n\n", body).strip()
     if title != "":
         body = "# " + title + "\n\n" + body

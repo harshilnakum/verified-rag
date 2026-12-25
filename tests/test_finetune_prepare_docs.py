@@ -56,7 +56,7 @@ def test_html_comments_are_removed():
 
 
 def test_a_glossary_tooltip_becomes_its_text():
-    assert "before the\nPod starts" in clean_markdown(PAGE)
+    assert "before the Pod starts" in clean_markdown(PAGE)
 
 
 def test_other_shortcodes_go_but_their_text_stays():
@@ -223,3 +223,32 @@ def test_a_tilde_fence_is_not_closed_by_a_backtick_fence():
     text = clean_markdown("a.\n~~~\n```\nsecret\n~~~\nafter.\n")
     assert "secret" not in text
     assert "after." in text
+
+
+def test_wrapped_lines_in_a_paragraph_are_joined():
+    text = clean_markdown("This sentence\nwraps here.\n")
+    assert text == "This sentence wraps here.\n"
+
+
+def test_a_heading_stays_on_its_own_line():
+    text = clean_markdown("Before text.\n## Head\nAfter text.\n")
+    assert text == "Before text.\n## Head\nAfter text.\n"
+
+
+def test_each_list_item_stays_on_its_own_line():
+    text = clean_markdown("Intro:\n* One\n* Two\n")
+    assert text == "Intro:\nOne.\nTwo.\n"
+
+
+def test_a_wrapped_list_item_is_joined_and_gets_one_period():
+    text = clean_markdown("* First part\n  second part\n* Next\n")
+    assert text == "First part second part.\nNext.\n"
+
+
+def test_a_paragraph_after_a_list_is_not_joined_to_the_last_item():
+    text = clean_markdown("* One\n\nAfter the list.\n")
+    assert text == "One.\n\nAfter the list.\n"
+
+
+def test_a_plain_paragraph_without_an_ending_gets_no_period():
+    assert clean_markdown("Plain words here\n") == "Plain words here\n"
