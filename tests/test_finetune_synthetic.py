@@ -3,6 +3,9 @@ import pytest
 from finetune.example import to_row
 from finetune.synthetic import (
     MIN_CHUNK_WORDS,
+    MIN_ENTITY_COUNT,
+    collect_pool,
+    good_sentences,
     load_chunks,
     make_examples,
 )
@@ -161,3 +164,35 @@ def test_per_sentence_limits_the_labels_made_from_one_sentence(docs):
 
 def test_an_empty_folder_makes_nothing(tmp_path):
     assert make_examples(tmp_path, 1) == []
+
+
+def test_a_sentence_without_an_ending_mark_is_not_a_claim_candidate():
+    text = "Pods run containers on every node. The kubelet watches them closely"
+    assert good_sentences(text) == ["Pods run containers on every node."]
+
+
+def test_a_sentence_ending_with_a_colon_is_not_a_claim_candidate():
+    text = "Init containers are exactly like regular containers, except:"
+    assert good_sentences(text) == []
+
+
+def test_a_question_and_an_exclamation_are_claim_candidates():
+    text = (
+        "Is every pod scheduled on one node today? Yes every single pod is placed now!"
+    )
+    assert len(good_sentences(text)) == 2
+
+
+def test_an_entity_needs_enough_mentions_to_enter_the_pool():
+    rare = "Pods run in a Cluster."
+    common = "Pods run in a Node."
+    texts = [rare] + [common] * MIN_ENTITY_COUNT
+    docs = {"a": [Chunk(t) for t in texts]}
+    pool = collect_pool(docs)
+    assert "Node" in pool
+    assert "Cluster" not in pool
+
+
+class Chunk:
+    def __init__(self, text):
+        self.text = text

@@ -36,6 +36,7 @@ EXTRA_DETAILS = [
 ]
 STEPS = [-10, -5, -3, -2, -1, 1, 2, 3, 5, 10, 15, 20]
 MIN_UNRELATED_WORDS = 6
+SENTENCE_BREAK = ".!?:#"
 MAX_OVERLAP = 0.2
 
 
@@ -102,10 +103,20 @@ def change_date(sentence, rng):
     return text, "The passage says " + old + ", not " + new + "."
 
 
+def starts_sentence(text, start):
+    before = text[:start].rstrip(" \t")
+    if before == "":
+        return True
+    return before[-1] in SENTENCE_BREAK or before[-1] == "\n"
+
+
 def change_entity(sentence, pool, rng):
+    known = set(pool)
     found = []
     for match in CAPITALIZED.finditer(sentence):
-        if match.start() > 0:
+        if starts_sentence(sentence, match.start()):
+            continue
+        if match.group(0) in known:
             found.append(match)
     if len(found) == 0:
         return None
@@ -181,10 +192,16 @@ def contradict(sentence, pool, rng):
     return None
 
 
-def entity_pool(texts):
-    names = set()
+def entity_pool(texts, min_count=1):
+    counts = {}
     for text in texts:
         for match in CAPITALIZED.finditer(text):
-            if match.start() > 0:
-                names.add(match.group(0))
+            if starts_sentence(text, match.start()):
+                continue
+            name = match.group(0)
+            counts[name] = counts.get(name, 0) + 1
+    names = []
+    for name in counts:
+        if counts[name] >= min_count:
+            names.append(name)
     return sorted(names)

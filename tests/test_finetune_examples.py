@@ -217,3 +217,38 @@ def test_same_seed_gives_the_same_change():
         "Orders ship in 5 days from Berlin.", ["Paris"], random.Random(9)
     )
     assert first == second
+
+
+def test_entity_swap_only_changes_a_name_that_is_in_the_pool():
+    rng = random.Random(4)
+    assert (
+        change_entity("Orders ship from Oslo daily.", ["Berlin", "Madrid"], rng) is None
+    )
+
+
+def test_entity_swap_skips_a_name_that_starts_a_sentence():
+    rng = random.Random(4)
+    sentence = "It rained all day. Berlin was dry."
+    assert change_entity(sentence, ["Berlin", "Madrid"], rng) is None
+
+
+def test_entity_swap_skips_a_name_after_a_colon():
+    rng = random.Random(4)
+    assert change_entity("Rule: Berlin ships daily.", ["Berlin", "Madrid"], rng) is None
+
+
+def test_entity_pool_skips_names_after_a_period_or_a_line_break():
+    texts = ["It ended. Alpha began.", "Line one\nBeta starts here and Gamma ends."]
+    assert entity_pool(texts) == ["Gamma"]
+
+
+def test_entity_pool_can_require_several_mentions():
+    texts = ["We use Oslo and Bern.", "We use Oslo again."]
+    assert entity_pool(texts, min_count=2) == ["Oslo"]
+    assert entity_pool(texts) == ["Bern", "Oslo"]
+
+
+def test_entity_pool_counts_every_text():
+    texts = ["We use Oslo.", "We use Oslo.", "We use Oslo."]
+    assert entity_pool(texts, min_count=3) == ["Oslo"]
+    assert entity_pool(texts, min_count=4) == []
