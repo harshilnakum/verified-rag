@@ -36,6 +36,7 @@ EXTRA_DETAILS = [
 ]
 STEPS = [-10, -5, -3, -2, -1, 1, 2, 3, 5, 10, 15, 20]
 MIN_UNRELATED_WORDS = 6
+SENTENCE_BREAK = ".!?:#"
 MAX_OVERLAP = 0.2
 
 
@@ -102,19 +103,44 @@ def change_date(sentence, rng):
     return text, "The passage says " + old + ", not " + new + "."
 
 
+def starts_sentence(text, start):
+    before = text[:start].rstrip(" \t")
+    if before == "":
+        return True
+    return before[-1] in SENTENCE_BREAK or before[-1] == "\n"
+
+
+def previous_word(text, start):
+    parts = text[:start].split()
+    if len(parts) == 0:
+        return ""
+    return parts[-1].lower()
+
+
 def change_entity(sentence, pool, rng):
+    contexts = None
+    if isinstance(pool, dict):
+        contexts = pool
+        pool = sorted(pool)
+    known = set(pool)
     found = []
     for match in CAPITALIZED.finditer(sentence):
-        if match.start() > 0:
+        if starts_sentence(sentence, match.start()):
+            continue
+        if match.group(0) in known:
             found.append(match)
     if len(found) == 0:
         return None
     pick = found[rng.randrange(len(found))]
     old = pick.group(0)
+    before = previous_word(sentence, pick.start())
     others = []
     for name in pool:
-        if name != old and name not in sentence:
-            others.append(name)
+        if name == old or name in sentence:
+            continue
+        if contexts is not None and before not in contexts[name]:
+            continue
+        others.append(name)
     if len(others) == 0:
         return None
     new = others[rng.randrange(len(others))]
@@ -181,10 +207,22 @@ def contradict(sentence, pool, rng):
     return None
 
 
-def entity_pool(texts):
-    names = set()
+def entity_contexts(texts, min_count=1):
+    counts = {}
+    before = {}
     for text in texts:
         for match in CAPITALIZED.finditer(text):
-            if match.start() > 0:
-                names.add(match.group(0))
-    return sorted(names)
+            if starts_sentence(text, match.start()):
+                continue
+            name = match.group(0)
+            counts[name] = counts.get(name, 0) + 1
+            before.setdefault(name, set()).add(previous_word(text, match.start()))
+    contexts = {}
+    for name in sorted(counts):
+        if counts[name] >= min_count:
+            contexts[name] = before[name]
+    return contexts
+
+
+def entity_pool(texts, min_count=1):
+    return sorted(entity_contexts(texts, min_count))

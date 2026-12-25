@@ -1,0 +1,498 @@
+{
+  "origin": "https://github.com/kubernetes/website",
+  "revision": "836084edb14f11a96598904f7cc12d3ba28206a1",
+  "license": "CC BY 4.0",
+  "min_words": 200,
+  "pages": [
+    {
+      "source": "configuration/configmap.md",
+      "output": "configuration-configmap.md",
+      "words": 1591
+    },
+    {
+      "source": "configuration/manage-resources-containers.md",
+      "output": "configuration-manage-resources-containers.md",
+      "words": 4403
+    },
+    {
+      "source": "configuration/organize-cluster-access-kubeconfig.md",
+      "output": "configuration-organize-cluster-access-kubeconfig.md",
+      "words": 879
+    },
+    {
+      "source": "configuration/secret.md",
+      "output": "configuration-secret.md",
+      "words": 4060
+    },
+    {
+      "source": "configuration/windows-resource-management.md",
+      "output": "configuration-windows-resource-management.md",
+      "words": 501
+    },
+    {
+      "source": "overview/components.md",
+      "output": "overview-components.md",
+      "words": 295
+    },
+    {
+      "source": "overview/kubectl.md",
+      "output": "overview-kubectl.md",
+      "words": 588
+    },
+    {
+      "source": "overview/kubernetes-api.md",
+      "output": "overview-kubernetes-api.md",
+      "words": 1623
+    },
+    {
+      "source": "overview/working-with-objects/annotations.md",
+      "output": "overview-working-with-objects-annotations.md",
+      "words": 570
+    },
+    {
+      "source": "overview/working-with-objects/common-labels.md",
+      "output": "overview-working-with-objects-common-labels.md",
+      "words": 453
+    },
+    {
+      "source": "overview/working-with-objects/field-selectors.md",
+      "output": "overview-working-with-objects-field-selectors.md",
+      "words": 285
+    },
+    {
+      "source": "overview/working-with-objects/finalizers.md",
+      "output": "overview-working-with-objects-finalizers.md",
+      "words": 676
+    },
+    {
+      "source": "overview/working-with-objects/labels.md",
+      "output": "overview-working-with-objects-labels.md",
+      "words": 1568
+    },
+    {
+      "source": "overview/working-with-objects/names.md",
+      "output": "overview-working-with-objects-names.md",
+      "words": 626
+    },
+    {
+      "source": "overview/working-with-objects/namespaces.md",
+      "output": "overview-working-with-objects-namespaces.md",
+      "words": 673
+    },
+    {
+      "source": "overview/working-with-objects/object-management.md",
+      "output": "overview-working-with-objects-object-management.md",
+      "words": 740
+    },
+    {
+      "source": "overview/working-with-objects/owners-dependents.md",
+      "output": "overview-working-with-objects-owners-dependents.md",
+      "words": 622
+    },
+    {
+      "source": "overview/working-with-objects/storage-version.md",
+      "output": "overview-working-with-objects-storage-version.md",
+      "words": 1237
+    },
+    {
+      "source": "scheduling-eviction/api-eviction.md",
+      "output": "scheduling-eviction-api-eviction.md",
+      "words": 622
+    },
+    {
+      "source": "scheduling-eviction/assign-pod-node.md",
+      "output": "scheduling-eviction-assign-pod-node.md",
+      "words": 3489
+    },
+    {
+      "source": "scheduling-eviction/evictionrequest-api.md",
+      "output": "scheduling-eviction-evictionrequest-api.md",
+      "words": 3295
+    },
+    {
+      "source": "scheduling-eviction/gang-scheduling.md",
+      "output": "scheduling-eviction-gang-scheduling.md",
+      "words": 866
+    },
+    {
+      "source": "scheduling-eviction/kube-scheduler.md",
+      "output": "scheduling-eviction-kube-scheduler.md",
+      "words": 593
+    },
+    {
+      "source": "scheduling-eviction/node-declared-features.md",
+      "output": "scheduling-eviction-node-declared-features.md",
+      "words": 616
+    },
+    {
+      "source": "scheduling-eviction/node-pressure-eviction.md",
+      "output": "scheduling-eviction-node-pressure-eviction.md",
+      "words": 3367
+    },
+    {
+      "source": "scheduling-eviction/pod-overhead.md",
+      "output": "scheduling-eviction-pod-overhead.md",
+      "words": 780
+    },
+    {
+      "source": "scheduling-eviction/pod-priority-preemption.md",
+      "output": "scheduling-eviction-pod-priority-preemption.md",
+      "words": 3806
+    },
+    {
+      "source": "scheduling-eviction/pod-scheduling-readiness.md",
+      "output": "scheduling-eviction-pod-scheduling-readiness.md",
+      "words": 486
+    },
+    {
+      "source": "scheduling-eviction/podgroup-scheduling.md",
+      "output": "scheduling-eviction-podgroup-scheduling.md",
+      "words": 2610
+    },
+    {
+      "source": "scheduling-eviction/resource-bin-packing.md",
+      "output": "scheduling-eviction-resource-bin-packing.md",
+      "words": 692
+    },
+    {
+      "source": "scheduling-eviction/running-multiple-schedulers.md",
+      "output": "scheduling-eviction-running-multiple-schedulers.md",
+      "words": 391
+    },
+    {
+      "source": "scheduling-eviction/scheduler-perf-tuning.md",
+      "output": "scheduling-eviction-scheduler-perf-tuning.md",
+      "words": 1173
+    },
+    {
+      "source": "scheduling-eviction/scheduling-framework.md",
+      "output": "scheduling-eviction-scheduling-framework.md",
+      "words": 1726
+    },
+    {
+      "source": "scheduling-eviction/taint-and-toleration.md",
+      "output": "scheduling-eviction-taint-and-toleration.md",
+      "words": 2406
+    },
+    {
+      "source": "scheduling-eviction/topology-aware-scheduling.md",
+      "output": "scheduling-eviction-topology-aware-scheduling.md",
+      "words": 800
+    },
+    {
+      "source": "scheduling-eviction/topology-spread-constraints.md",
+      "output": "scheduling-eviction-topology-spread-constraints.md",
+      "words": 3338
+    },
+    {
+      "source": "scheduling-eviction/workload-aware-preemption.md",
+      "output": "scheduling-eviction-workload-aware-preemption.md",
+      "words": 1065
+    },
+    {
+      "source": "services-networking/cluster-ip-allocation.md",
+      "output": "services-networking-cluster-ip-allocation.md",
+      "words": 581
+    },
+    {
+      "source": "services-networking/dns-pod-service.md",
+      "output": "services-networking-dns-pod-service.md",
+      "words": 1841
+    },
+    {
+      "source": "services-networking/dual-stack.md",
+      "output": "services-networking-dual-stack.md",
+      "words": 1264
+    },
+    {
+      "source": "services-networking/endpoint-slices.md",
+      "output": "services-networking-endpoint-slices.md",
+      "words": 1175
+    },
+    {
+      "source": "services-networking/gateway.md",
+      "output": "services-networking-gateway.md",
+      "words": 1284
+    },
+    {
+      "source": "services-networking/ingress-controllers.md",
+      "output": "services-networking-ingress-controllers.md",
+      "words": 652
+    },
+    {
+      "source": "services-networking/ingress.md",
+      "output": "services-networking-ingress.md",
+      "words": 2508
+    },
+    {
+      "source": "services-networking/network-policies.md",
+      "output": "services-networking-network-policies.md",
+      "words": 3059
+    },
+    {
+      "source": "services-networking/service.md",
+      "output": "services-networking-service.md",
+      "words": 5594
+    },
+    {
+      "source": "services-networking/topology-aware-routing.md",
+      "output": "services-networking-topology-aware-routing.md",
+      "words": 647
+    },
+    {
+      "source": "services-networking/windows-networking.md",
+      "output": "services-networking-windows-networking.md",
+      "words": 921
+    },
+    {
+      "source": "storage/dynamic-provisioning.md",
+      "output": "storage-dynamic-provisioning.md",
+      "words": 549
+    },
+    {
+      "source": "storage/ephemeral-storage.md",
+      "output": "storage-ephemeral-storage.md",
+      "words": 1562
+    },
+    {
+      "source": "storage/ephemeral-volumes.md",
+      "output": "storage-ephemeral-volumes.md",
+      "words": 1461
+    },
+    {
+      "source": "storage/persistent-volumes.md",
+      "output": "storage-persistent-volumes.md",
+      "words": 5667
+    },
+    {
+      "source": "storage/projected-volumes.md",
+      "output": "storage-projected-volumes.md",
+      "words": 1414
+    },
+    {
+      "source": "storage/storage-capacity.md",
+      "output": "storage-storage-capacity.md",
+      "words": 618
+    },
+    {
+      "source": "storage/storage-classes.md",
+      "output": "storage-storage-classes.md",
+      "words": 2457
+    },
+    {
+      "source": "storage/storage-limits.md",
+      "output": "storage-storage-limits.md",
+      "words": 1085
+    },
+    {
+      "source": "storage/volume-attributes-classes.md",
+      "output": "storage-volume-attributes-classes.md",
+      "words": 477
+    },
+    {
+      "source": "storage/volume-health-monitoring.md",
+      "output": "storage-volume-health-monitoring.md",
+      "words": 863
+    },
+    {
+      "source": "storage/volume-populators-and-data-sources.md",
+      "output": "storage-volume-populators-and-data-sources.md",
+      "words": 825
+    },
+    {
+      "source": "storage/volume-pvc-datasource.md",
+      "output": "storage-volume-pvc-datasource.md",
+      "words": 414
+    },
+    {
+      "source": "storage/volume-snapshot-classes.md",
+      "output": "storage-volume-snapshot-classes.md",
+      "words": 411
+    },
+    {
+      "source": "storage/volume-snapshots.md",
+      "output": "storage-volume-snapshots.md",
+      "words": 1361
+    },
+    {
+      "source": "storage/volumes.md",
+      "output": "storage-volumes.md",
+      "words": 3530
+    },
+    {
+      "source": "storage/windows-storage.md",
+      "output": "storage-windows-storage.md",
+      "words": 338
+    },
+    {
+      "source": "workloads/autoscaling/horizontal-pod-autoscale.md",
+      "output": "workloads-autoscaling-horizontal-pod-autoscale.md",
+      "words": 4472
+    },
+    {
+      "source": "workloads/autoscaling/vertical-pod-autoscale.md",
+      "output": "workloads-autoscaling-vertical-pod-autoscale.md",
+      "words": 1494
+    },
+    {
+      "source": "workloads/autoscaling.md",
+      "output": "workloads-autoscaling.md",
+      "words": 725
+    },
+    {
+      "source": "workloads/compositepodgroup-api/lifecycle.md",
+      "output": "workloads-compositepodgroup-api-lifecycle.md",
+      "words": 611
+    },
+    {
+      "source": "workloads/controllers/cron-jobs.md",
+      "output": "workloads-controllers-cron-jobs.md",
+      "words": 1839
+    },
+    {
+      "source": "workloads/controllers/daemonset.md",
+      "output": "workloads-controllers-daemonset.md",
+      "words": 1537
+    },
+    {
+      "source": "workloads/controllers/deployment.md",
+      "output": "workloads-controllers-deployment.md",
+      "words": 6584
+    },
+    {
+      "source": "workloads/controllers/job.md",
+      "output": "workloads-controllers-job.md",
+      "words": 8864
+    },
+    {
+      "source": "workloads/controllers/replicaset.md",
+      "output": "workloads-controllers-replicaset.md",
+      "words": 2078
+    },
+    {
+      "source": "workloads/controllers/replicationcontroller.md",
+      "output": "workloads-controllers-replicationcontroller.md",
+      "words": 2230
+    },
+    {
+      "source": "workloads/controllers/statefulset.md",
+      "output": "workloads-controllers-statefulset.md",
+      "words": 3322
+    },
+    {
+      "source": "workloads/controllers/ttlafterfinished.md",
+      "output": "workloads-controllers-ttlafterfinished.md",
+      "words": 491
+    },
+    {
+      "source": "workloads/management.md",
+      "output": "workloads-management.md",
+      "words": 1233
+    },
+    {
+      "source": "workloads/podgroup-api/lifecycle.md",
+      "output": "workloads-podgroup-api-lifecycle.md",
+      "words": 562
+    },
+    {
+      "source": "workloads/pods/advanced-pod-config.md",
+      "output": "workloads-pods-advanced-pod-config.md",
+      "words": 936
+    },
+    {
+      "source": "workloads/pods/disruptions.md",
+      "output": "workloads-pods-disruptions.md",
+      "words": 2404
+    },
+    {
+      "source": "workloads/pods/downward-api.md",
+      "output": "workloads-pods-downward-api.md",
+      "words": 638
+    },
+    {
+      "source": "workloads/pods/dynamic-containers.md",
+      "output": "workloads-pods-dynamic-containers.md",
+      "words": 1463
+    },
+    {
+      "source": "workloads/pods/ephemeral-containers.md",
+      "output": "workloads-pods-ephemeral-containers.md",
+      "words": 526
+    },
+    {
+      "source": "workloads/pods/init-containers.md",
+      "output": "workloads-pods-init-containers.md",
+      "words": 1645
+    },
+    {
+      "source": "workloads/pods/pod-condition.md",
+      "output": "workloads-pods-pod-condition.md",
+      "words": 1551
+    },
+    {
+      "source": "workloads/pods/pod-hostname.md",
+      "output": "workloads-pods-pod-hostname.md",
+      "words": 617
+    },
+    {
+      "source": "workloads/pods/pod-lifecycle.md",
+      "output": "workloads-pods-pod-lifecycle.md",
+      "words": 5523
+    },
+    {
+      "source": "workloads/pods/pod-qos.md",
+      "output": "workloads-pods-pod-qos.md",
+      "words": 2238
+    },
+    {
+      "source": "workloads/pods/pod-termination.md",
+      "output": "workloads-pods-pod-termination.md",
+      "words": 1591
+    },
+    {
+      "source": "workloads/pods/probes.md",
+      "output": "workloads-pods-probes.md",
+      "words": 2797
+    },
+    {
+      "source": "workloads/pods/scheduling-group.md",
+      "output": "workloads-pods-scheduling-group.md",
+      "words": 330
+    },
+    {
+      "source": "workloads/pods/sidecar-containers.md",
+      "output": "workloads-pods-sidecar-containers.md",
+      "words": 1104
+    },
+    {
+      "source": "workloads/pods/static-pods.md",
+      "output": "workloads-pods-static-pods.md",
+      "words": 390
+    },
+    {
+      "source": "workloads/pods/user-namespaces.md",
+      "output": "workloads-pods-user-namespaces.md",
+      "words": 2055
+    },
+    {
+      "source": "workloads/workload-api/disruption-and-priority.md",
+      "output": "workloads-workload-api-disruption-and-priority.md",
+      "words": 1072
+    },
+    {
+      "source": "workloads/workload-api/policies.md",
+      "output": "workloads-workload-api-policies.md",
+      "words": 519
+    },
+    {
+      "source": "workloads/workload-api/topology-aware-scheduling.md",
+      "output": "workloads-workload-api-topology-aware-scheduling.md",
+      "words": 1077
+    },
+    {
+      "source": "workloads/workload-api/workloadbuilder.md",
+      "output": "workloads-workload-api-workloadbuilder.md",
+      "words": 2215
+    }
+  ]
+}

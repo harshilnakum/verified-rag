@@ -2,13 +2,15 @@ import random
 from pathlib import Path
 
 from finetune.example import Example, Passage
-from finetune.perturb import add_detail, contradict, entity_pool, unrelated
+from finetune.perturb import add_detail, contradict, entity_contexts, unrelated
 from verified_rag.chunk import chunk_file
 from verified_rag.claims import split_sentences
 
 SUFFIXES = (".md", ".markdown", ".html", ".htm")
 MIN_CHUNK_WORDS = 15
 MIN_SENTENCE_WORDS = 6
+MIN_ENTITY_COUNT = 3
+ENDINGS = (".", "!", "?")
 DISTRACTORS = 2
 SOURCE = "synthetic"
 
@@ -47,7 +49,7 @@ def collect_pool(docs):
     for stem in docs:
         for chunk in docs[stem]:
             texts.append(chunk.text)
-    return entity_pool(texts)
+    return entity_contexts(texts, MIN_ENTITY_COUNT)
 
 
 def collect_sentences(docs):
@@ -61,8 +63,11 @@ def collect_sentences(docs):
 def good_sentences(text):
     kept = []
     for sentence in split_sentences(text):
-        if len(sentence.split()) >= MIN_SENTENCE_WORDS:
-            kept.append(sentence)
+        if len(sentence.split()) < MIN_SENTENCE_WORDS:
+            continue
+        if not sentence.endswith(ENDINGS):
+            continue
+        kept.append(sentence)
     return kept
 
 
