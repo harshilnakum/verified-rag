@@ -93,3 +93,12 @@
 - 514 tests pass locally with the database, 4 skipped. Mutation checks on the context rule and the stats module were all killed by tests.
 - Weak spots are in ADR 0014: some entity swaps are still odd, and added-detail claims use fixed phrases.
 - Next: the training script, then QLoRA on PACE.
+
+## Day 10, Dec 26 (verified-rag)
+
+- Added the training config loader, the row encoder with prompt masking, the padding function and the `train_lora` command. Added the PACE job script and a `train` dependency group.
+- A dry run on the real dataset prints 1333 rows per label in train, 166 per label in val, and a plan of 250 steps per epoch, 500 in total.
+- 56 new tests. They use a fake tokenizer, so they check the masking, the length limit, the padding and the settings checks, not the model code.
+- Mutation checks: removing the placeholder check, the unknown setting check, the zero checks, the dropout bound, the integer check, the prompt mask, the end token, the length limit, the padding mask, the step rounding, the dry-run exit and the epochs override each fail a test.
+- Not run: the model loading and the trainer. There is no GPU and no model download here. The first run happens on PACE.
+- Next: merge weights, GGUF export and held-out F1 once a run exists, and the model id decision.

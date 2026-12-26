@@ -19,6 +19,12 @@ dependencies = [
 ]
 
 [dependency-groups]
+train = [
+    "bitsandbytes>=0.45",
+    "peft>=0.14",
+    "torch>=2.5",
+    "transformers>=4.50",
+]
 dev = [
     "pytest>=8.0",
     "reportlab>=5.1.3",
