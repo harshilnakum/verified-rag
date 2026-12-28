@@ -102,3 +102,12 @@
 - Mutation checks: removing the placeholder check, the unknown setting check, the zero checks, the dropout bound, the integer check, the prompt mask, the end token, the length limit, the padding mask, the step rounding, the dry-run exit and the epochs override each fail a test.
 - Not run: the model loading and the trainer. There is no GPU and no model download here. The first run happens on PACE.
 - Next: merge weights, GGUF export and held-out F1 once a run exists, and the model id decision.
+
+
+## Day 11, Dec 28 (verified-rag)
+
+- Added `merge_lora`, `predict` and `score_verifier`, and a GGUF script for PACE.
+- The scorer prints accuracy, per-label precision, recall and F1, and macro F1. It reads whole label words, so UNSUPPORTED is not read as SUPPORTED.
+- 23 new tests, 593 in total. One of 8 hand-made scorer bugs survived at first (F1 as a plain mean) and a new test now catches it.
+- Not run: merge, predict and the GGUF conversion. There is no GPU here. The F1 number needs the PACE run.
+- Next: the ablation table, the report and the model card once there is a run.
